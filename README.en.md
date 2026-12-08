@@ -1,10 +1,10 @@
 # MMM-EarthquakeAlerts_forJapan
 
+[日本語](README.md) | English
+
 A [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) module for earthquake, tsunami
 and Early Earthquake Warning (EEW) alerts in Japan, built on the
 [P2P Quake API](https://www.p2pquake.net/) (WebSocket / REST, no API key required).
-
-日本語のドキュメントは [README.ja.md](README.ja.md) を参照してください。
 
 ## Features
 
