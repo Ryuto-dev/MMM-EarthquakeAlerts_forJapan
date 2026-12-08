@@ -1,6 +1,6 @@
 # MMM-EarthquakeAlerts_forJapan
 
-[English](README.md) | 日本語
+日本語 | [English](README.en.md)
 
 [MagicMirror²](https://github.com/MagicMirrorOrg/MagicMirror) 用の日本向け地震情報モジュールです。
 [P2P地震情報 API](https://www.p2pquake.net/) の WebSocket / REST API を使用し、リアルタイムで地震・津波・緊急地震速報を表示します。
