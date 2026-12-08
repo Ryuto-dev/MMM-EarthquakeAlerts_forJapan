@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* MMM-EarthquakeMonitorJP — Notification mode verification
+/* MMM-EarthquakeAlerts_forJapan — Notification mode verification
  *
  * Runs the REAL module file in a tiny headless DOM + MagicMirror shim and
  * asserts the notification lifecycle:
@@ -114,7 +114,7 @@ function createElement(tag) {
 // ─── Load the real module under a MagicMirror shim ─────────────────
 function loadModule() {
   const src = fs.readFileSync(
-    path.join(ROOT, "MMM-EarthquakeMonitorJP.js"),
+    path.join(ROOT, "MMM-EarthquakeAlerts_forJapan.js"),
     "utf8"
   );
 
@@ -150,7 +150,7 @@ function loadModule() {
   };
 
   vm.createContext(sandbox);
-  vm.runInContext(src, sandbox, { filename: "MMM-EarthquakeMonitorJP.js" });
+  vm.runInContext(src, sandbox, { filename: "MMM-EarthquakeAlerts_forJapan.js" });
 
   if (!registered) throw new Error("Module.register was never called");
   return registered;
@@ -249,7 +249,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ══════════════════════════════════════════════════════════════════
 (async function run() {
-  console.log("\x1b[1m\x1b[36mMMM-EarthquakeMonitorJP — notification mode verification\x1b[0m");
+  console.log("\x1b[1m\x1b[36mMMM-EarthquakeAlerts_forJapan — notification mode verification\x1b[0m");
 
   // ─────────────────────────────────────────────────────────────────
   section("1. Idle state (notification mode, no events)");

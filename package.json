@@ -1,13 +1,14 @@
 {
-  "name": "mmm-earthquakemonitorjp",
+  "name": "mmm-earthquakealerts_forjapan",
   "version": "1.0.0",
-  "description": "MagicMirror module for real-time earthquake monitoring in Japan using P2P Quake API",
+  "description": "MagicMirror² module for real-time earthquake, tsunami and EEW alerts in Japan using the P2P Quake API",
   "main": "node_helper.js",
   "scripts": {
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
-    "preview": "node preview/server.js",
-    "verify": "node preview/verify.js"
+    "test": "node preview/verify.js",
+    "verify": "node preview/verify.js",
+    "preview": "node preview/server.js"
   },
   "repository": {
     "type": "git",
@@ -15,21 +16,33 @@
   },
   "keywords": [
     "MagicMirror",
+    "MagicMirror2",
+    "magicmirror-module",
     "module",
     "earthquake",
+    "eew",
+    "tsunami",
     "japan",
     "p2pquake",
     "seismic",
     "alert"
   ],
-  "author": "",
+  "author": "Ryuto-dev",
   "license": "MIT",
   "bugs": {
     "url": "https://github.com/Ryuto-dev/MMM-EarthquakeAlerts_forJapan/issues"
   },
   "homepage": "https://github.com/Ryuto-dev/MMM-EarthquakeAlerts_forJapan#readme",
+  "engines": {
+    "node": ">=20.19"
+  },
   "dependencies": {
     "reconnecting-websocket": "^4.4.0",
     "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^16.5.0"
   }
 }

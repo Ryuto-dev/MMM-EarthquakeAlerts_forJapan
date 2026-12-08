@@ -1,5 +1,5 @@
 /* MagicMirror²
- * Node Helper: MMM-EarthquakeMonitorJP
+ * Node Helper: MMM-EarthquakeAlerts_forJapan
  *
  * Connects to P2P Quake WebSocket API for real-time earthquake data.
  * Uses reconnecting-websocket for robust connection management.
@@ -16,7 +16,7 @@ module.exports = NodeHelper.create({
   // ─── Lifecycle ───────────────────────────────────────────────────
 
   start() {
-    Log.log("[MMM-EarthquakeMonitorJP] Node helper started");
+    Log.log("[MMM-EarthquakeAlerts_forJapan] Node helper started");
     this.config = null;
     this.ws = null;
     this.restTimer = null;
@@ -25,7 +25,7 @@ module.exports = NodeHelper.create({
   },
 
   stop() {
-    Log.log("[MMM-EarthquakeMonitorJP] Node helper stopping");
+    Log.log("[MMM-EarthquakeAlerts_forJapan] Node helper stopping");
     this._closeWebSocket();
     if (this.restTimer) {
       clearInterval(this.restTimer);
@@ -69,7 +69,7 @@ module.exports = NodeHelper.create({
   _connectWebSocket() {
     const endpoint = this.config.wsEndpoint || "wss://api.p2pquake.net/v2/ws";
 
-    Log.info("[MMM-EarthquakeMonitorJP] Connecting WebSocket to: " + endpoint);
+    Log.info("[MMM-EarthquakeAlerts_forJapan] Connecting WebSocket to: " + endpoint);
 
     this._closeWebSocket();
 
@@ -84,7 +84,7 @@ module.exports = NodeHelper.create({
     });
 
     this.ws.addEventListener("open", () => {
-      Log.info("[MMM-EarthquakeMonitorJP] WebSocket connected");
+      Log.info("[MMM-EarthquakeAlerts_forJapan] WebSocket connected");
       this.sendSocketNotification("CONNECTION_STATUS", {
         status: "connected",
       });
@@ -96,7 +96,7 @@ module.exports = NodeHelper.create({
 
     this.ws.addEventListener("close", (event) => {
       Log.warn(
-        "[MMM-EarthquakeMonitorJP] WebSocket closed: code=" +
+        "[MMM-EarthquakeAlerts_forJapan] WebSocket closed: code=" +
           event.code +
           " reason=" +
           event.reason
@@ -108,7 +108,7 @@ module.exports = NodeHelper.create({
 
     this.ws.addEventListener("error", (event) => {
       Log.error(
-        "[MMM-EarthquakeMonitorJP] WebSocket error: " +
+        "[MMM-EarthquakeAlerts_forJapan] WebSocket error: " +
           (event.message || "unknown error")
       );
     });
@@ -132,7 +132,7 @@ module.exports = NodeHelper.create({
     try {
       data = JSON.parse(rawData);
     } catch (e) {
-      Log.error("[MMM-EarthquakeMonitorJP] Failed to parse WS message: " + e);
+      Log.error("[MMM-EarthquakeAlerts_forJapan] Failed to parse WS message: " + e);
       return;
     }
 
@@ -172,7 +172,7 @@ module.exports = NodeHelper.create({
       const url =
         baseUrl + "/history?limit=20&" + codesParam;
 
-      Log.debug("[MMM-EarthquakeMonitorJP] REST fetch: " + url);
+      Log.debug("[MMM-EarthquakeAlerts_forJapan] REST fetch: " + url);
 
       const response = await fetch(url);
       if (!response.ok) {
@@ -181,7 +181,7 @@ module.exports = NodeHelper.create({
 
       const items = await response.json();
       if (!Array.isArray(items)) {
-        Log.warn("[MMM-EarthquakeMonitorJP] REST response is not an array");
+        Log.warn("[MMM-EarthquakeAlerts_forJapan] REST response is not an array");
         return;
       }
 
@@ -202,7 +202,7 @@ module.exports = NodeHelper.create({
         fresh.forEach((item) => {
           if (item.id) this.seenIds.add(item.id);
           Log.info(
-            "[MMM-EarthquakeMonitorJP] New event via REST poll (code " + item.code + ")"
+            "[MMM-EarthquakeAlerts_forJapan] New event via REST poll (code " + item.code + ")"
           );
           this._dispatchData(item);
         });
@@ -214,7 +214,7 @@ module.exports = NodeHelper.create({
       });
     } catch (error) {
       Log.error(
-        "[MMM-EarthquakeMonitorJP] REST fetch failed: " + error.message
+        "[MMM-EarthquakeAlerts_forJapan] REST fetch failed: " + error.message
       );
     }
   },
@@ -226,7 +226,7 @@ module.exports = NodeHelper.create({
       case 551:
         // Earthquake information
         Log.info(
-          "[MMM-EarthquakeMonitorJP] Earthquake: " +
+          "[MMM-EarthquakeAlerts_forJapan] Earthquake: " +
             (data.earthquake && data.earthquake.hypocenter
               ? data.earthquake.hypocenter.name
               : "unknown")
@@ -236,19 +236,19 @@ module.exports = NodeHelper.create({
 
       case 552:
         // Tsunami warning
-        Log.info("[MMM-EarthquakeMonitorJP] Tsunami warning received");
+        Log.info("[MMM-EarthquakeAlerts_forJapan] Tsunami warning received");
         this.sendSocketNotification("TSUNAMI_DATA", data);
         break;
 
       case 556:
         // Early Earthquake Warning (EEW)
-        Log.info("[MMM-EarthquakeMonitorJP] EEW alert received");
+        Log.info("[MMM-EarthquakeAlerts_forJapan] EEW alert received");
         this.sendSocketNotification("EEW_DATA", data);
         break;
 
       case 554:
         // EEW detection (chime)
-        Log.info("[MMM-EarthquakeMonitorJP] EEW detection received");
+        Log.info("[MMM-EarthquakeAlerts_forJapan] EEW detection received");
         // We could trigger a sound here, but for now just log it
         break;
 
@@ -266,7 +266,7 @@ module.exports = NodeHelper.create({
 
       default:
         Log.debug(
-          "[MMM-EarthquakeMonitorJP] Unknown code: " + data.code
+          "[MMM-EarthquakeAlerts_forJapan] Unknown code: " + data.code
         );
     }
   },

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Preview browser self-check</title>
 <!-- The real module stylesheet, so computed styles are authentic -->
-<link rel="stylesheet" href="/MMM-EarthquakeMonitorJP.css">
+<link rel="stylesheet" href="/MMM-EarthquakeAlerts_forJapan.css">
 </head>
 <body>
 <h1>Loading…</h1>
@@ -13,7 +13,7 @@
 <!-- Same load order as the real preview page -->
 <script src="/preview/harness-shim-only.js"></script>
 <script src="/preview/fixtures.js"></script>
-<script src="/MMM-EarthquakeMonitorJP.js"></script>
+<script src="/MMM-EarthquakeAlerts_forJapan.js"></script>
 <script>
 /* Drives the real module in a real browser (real CSS engine) and reports
    whether the notification lifecycle behaves correctly. Results are printed
@@ -28,7 +28,7 @@
   const mount = document.createElement("div");
   document.body.appendChild(mount);
 
-  const inst = window.__shim.instantiate("MMM-EarthquakeMonitorJP", {
+  const inst = window.__shim.instantiate("MMM-EarthquakeAlerts_forJapan", {
     displayMode: "notification",
     notificationDuration: 3,
     notificationBlinkDuration: 1,
@@ -108,7 +108,7 @@
   const fsMount = document.createElement("div");
   document.body.appendChild(fsMount);
 
-  const fs = window.__shim.instantiate("MMM-EarthquakeMonitorJP", {
+  const fs = window.__shim.instantiate("MMM-EarthquakeAlerts_forJapan", {
     displayMode: "notification",
     testMode: true,
     testHotkeys: false,
