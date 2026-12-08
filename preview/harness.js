@@ -1,4 +1,4 @@
-/* MMM-EarthquakeMonitorJP — Preview harness
+/* MMM-EarthquakeAlerts_forJapan — Preview harness
  *
  * Minimal MagicMirror² shim so the unmodified module file can run in a
  * plain browser. Implements just enough of the Module / Log API:
@@ -95,7 +95,7 @@
     };
 
     // ── Socket round-trip: module ⇄ node_helper ──
-    instance.sendSocketNotification = function (notification, payload) {
+    instance.sendSocketNotification = function (notification, _payload) {
       Log.debug("[harness] → node_helper: " + notification);
       // The preview injects data directly, so CONFIG is just acknowledged.
       if (notification === "CONFIG") {
@@ -128,7 +128,7 @@
   // Preview application
   // ══════════════════════════════════════════════════════════════════
 
-  const MODULE_NAME = "MMM-EarthquakeMonitorJP";
+  const MODULE_NAME = "MMM-EarthquakeAlerts_forJapan";
 
   let current = null;
   let livePollTimer = null;

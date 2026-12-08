@@ -1,5 +1,5 @@
 /* MagicMirror²
- * Module: MMM-EarthquakeMonitorJP
+ * Module: MMM-EarthquakeAlerts_forJapan
  *
  * Real-time earthquake monitoring for Japan using P2P Quake API.
  * Displays earthquake information, tsunami warnings, and EEW alerts.
@@ -7,7 +7,7 @@
  * MIT Licensed.
  */
 
-Module.register("MMM-EarthquakeMonitorJP", {
+Module.register("MMM-EarthquakeAlerts_forJapan", {
 
   defaults: {
     // Display mode: "list" (show all information) | "notification" (transient alerts only)
@@ -90,7 +90,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
 
   // Required styles
   getStyles() {
-    return ["MMM-EarthquakeMonitorJP.css"];
+    return ["MMM-EarthquakeAlerts_forJapan.css"];
   },
 
   // ══════════════════════════════════════════════════════════════════
@@ -217,20 +217,20 @@ Module.register("MMM-EarthquakeMonitorJP", {
   runTestScenario(name) {
     const payload = this.buildTestPayload(name);
     if (!payload) {
-      Log.warn("[MMM-EarthquakeMonitorJP] Unknown test scenario: " + name);
+      Log.warn("[MMM-EarthquakeAlerts_forJapan] Unknown test scenario: " + name);
       return false;
     }
 
     const route = { 551: "QUAKE_DATA", 552: "TSUNAMI_DATA", 556: "EEW_DATA" };
     Log.info(
-      "[MMM-EarthquakeMonitorJP] TEST scenario '" + name + "' → " + route[payload.code]
+      "[MMM-EarthquakeAlerts_forJapan] TEST scenario '" + name + "' → " + route[payload.code]
     );
     this.socketNotificationReceived(route[payload.code], payload);
     return true;
   },
 
   start() {
-    Log.info("[MMM-EarthquakeMonitorJP] Starting module");
+    Log.info("[MMM-EarthquakeAlerts_forJapan] Starting module");
     this.quakes = [];
     this.eewAlerts = [];
     this.tsunamiWarnings = [];
@@ -258,7 +258,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
   // ─── Test mode bootstrap (runs inside a real MagicMirror) ────────
   _initTestMode() {
     Log.warn(
-      "[MMM-EarthquakeMonitorJP] ⚠ TEST MODE ENABLED — synthetic data will be displayed. " +
+      "[MMM-EarthquakeAlerts_forJapan] ⚠ TEST MODE ENABLED — synthetic data will be displayed. " +
       "Set testMode:false for production use."
     );
 
@@ -275,7 +275,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
         module: this,
       };
       Log.info(
-        "[MMM-EarthquakeMonitorJP] Test API ready: " +
+        "[MMM-EarthquakeAlerts_forJapan] Test API ready: " +
         "MMMEarthquakeTest.run('quake7') / .list() / .clear()"
       );
     }
@@ -298,7 +298,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
       };
       document.addEventListener("keydown", this._testKeyHandler);
       Log.info(
-        "[MMM-EarthquakeMonitorJP] Test hotkeys active: Ctrl+Shift+1..6 / E / T / M / Q(clear)"
+        "[MMM-EarthquakeAlerts_forJapan] Test hotkeys active: Ctrl+Shift+1..6 / E / T / M / Q(clear)"
       );
     }
 
@@ -332,7 +332,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
     } else {
       this.updateDom(0);
     }
-    Log.info("[MMM-EarthquakeMonitorJP] TEST: state cleared");
+    Log.info("[MMM-EarthquakeAlerts_forJapan] TEST: state cleared");
   },
 
   suspend() {
@@ -565,7 +565,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
     this.notifications = this.notifications.slice(0, maxItems);
 
     Log.info(
-      "[MMM-EarthquakeMonitorJP] Notification: " + notif.title +
+      "[MMM-EarthquakeAlerts_forJapan] Notification: " + notif.title +
       " (" + notif.duration + "s)"
     );
 
@@ -906,7 +906,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
     this._overlayEl = overlay;
 
     Log.info(
-      "[MMM-EarthquakeMonitorJP] Fullscreen alert: " + notif.title +
+      "[MMM-EarthquakeAlerts_forJapan] Fullscreen alert: " + notif.title +
       " (" + duration + "s)"
     );
 
@@ -1326,7 +1326,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
     if (notification === "EARTHQUAKE_TEST") {
       if (!this.config.testMode) {
         Log.warn(
-          "[MMM-EarthquakeMonitorJP] EARTHQUAKE_TEST ignored — set testMode:true to enable"
+          "[MMM-EarthquakeAlerts_forJapan] EARTHQUAKE_TEST ignored — set testMode:true to enable"
         );
         return;
       }
@@ -1388,7 +1388,7 @@ Module.register("MMM-EarthquakeMonitorJP", {
 
       // Only alert for quakes that just happened
       if (!isFresh) {
-        Log.debug("[MMM-EarthquakeMonitorJP] Skipping stale quake for notification");
+        Log.debug("[MMM-EarthquakeAlerts_forJapan] Skipping stale quake for notification");
         this._refreshNotificationView();
         return;
       }

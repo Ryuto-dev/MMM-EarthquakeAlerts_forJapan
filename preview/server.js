@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-/* MMM-EarthquakeMonitorJP — Preview server
+/* MMM-EarthquakeAlerts_forJapan — Preview server
  *
  * Serves a browser harness that loads the REAL module files
- * (MMM-EarthquakeMonitorJP.js / .css) on top of a small MagicMirror shim,
+ * (MMM-EarthquakeAlerts_forJapan.js / .css) on top of a small MagicMirror shim,
  * so the notification mode can be verified without a MagicMirror install.
  *
  * Also proxies the P2P Quake REST API so the preview can pull live data
@@ -46,8 +46,8 @@ const MIME = {
 
 // Only these paths may be served, to keep the surface tiny and safe.
 const ALLOWED = new Set([
-  "/MMM-EarthquakeMonitorJP.js",
-  "/MMM-EarthquakeMonitorJP.css",
+  "/MMM-EarthquakeAlerts_forJapan.js",
+  "/MMM-EarthquakeAlerts_forJapan.css",
   "/preview/index.html",
   "/preview/harness.js",
   "/preview/harness.css",
@@ -104,7 +104,7 @@ async function proxyP2P(req, res, requestUrl) {
 
   try {
     const upstream = await fetch(target, {
-      headers: { "User-Agent": "MMM-EarthquakeMonitorJP-Preview/1.0" },
+      headers: { "User-Agent": "MMM-EarthquakeAlerts_forJapan-Preview/1.0" },
       signal: AbortSignal.timeout(15000),
     });
 
@@ -177,7 +177,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(options.port, options.host, () => {
-  log("MMM-EarthquakeMonitorJP preview server running");
+  log("MMM-EarthquakeAlerts_forJapan preview server running");
   log("  → http://localhost:" + options.port + "/");
   log("  → serving module files from " + ROOT);
 });

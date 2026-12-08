@@ -1,4 +1,4 @@
-/* MMM-EarthquakeMonitorJP — MagicMirror shim (no preview UI)
+/* MMM-EarthquakeAlerts_forJapan — MagicMirror shim (no preview UI)
  *
  * Same Module / Log shim as harness.js but without the preview page
  * bootstrap, so automated checks (browser-check.html) can drive the module

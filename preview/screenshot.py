@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MMM-EarthquakeMonitorJP — visual design capture.
+"""MMM-EarthquakeAlerts_forJapan — visual design capture.
 
 Renders the module in a headless browser on a MagicMirror-like dark screen
 and writes PNGs so the notification and fullscreen designs can be reviewed.
@@ -91,7 +91,7 @@ SHOTS = [
 # A MagicMirror-like page: black background, module mounted top-left.
 PAGE = """
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
-<link rel="stylesheet" href="{base}/MMM-EarthquakeMonitorJP.css">
+<link rel="stylesheet" href="{base}/MMM-EarthquakeAlerts_forJapan.css">
 <style>
   html,body{{margin:0;padding:0;background:#000;height:100%;
     font-family:"Roboto Condensed","Noto Sans JP",sans-serif;color:#fff;}}
@@ -108,7 +108,7 @@ PAGE = """
 </div>
 <div class="label" id="label"></div>
 <script src="{base}/preview/harness-shim-only.js"></script>
-<script src="{base}/MMM-EarthquakeMonitorJP.js"></script>
+<script src="{base}/MMM-EarthquakeAlerts_forJapan.js"></script>
 </body></html>
 """
 
@@ -131,7 +131,7 @@ def main():
             # Wait for the module file to register against the shim
             page.wait_for_function(
                 "() => window.__shim && "
-                "window.__shim.registry['MMM-EarthquakeMonitorJP']",
+                "window.__shim.registry['MMM-EarthquakeAlerts_forJapan']",
                 timeout=15000,
             )
 
@@ -143,7 +143,7 @@ def main():
             page.evaluate(
                 """([cfg, scenario, desc]) => {
                     const inst = window.__shim.instantiate(
-                        "MMM-EarthquakeMonitorJP", cfg,
+                        "MMM-EarthquakeAlerts_forJapan", cfg,
                         document.getElementById("mount"));
                     window.__inst = inst;
                     document.getElementById("label").textContent = desc;
