@@ -86,8 +86,9 @@ cd MMM-EarthquakeAlerts_forJapan
 npm install --omit=dev
 ```
 
-If you have no `node_modules` inside the module (installing dependencies at the MagicMirror root
-is also fine), the two runtime dependencies are `reconnecting-websocket` and `ws`.
+The only runtime dependencies are `reconnecting-websocket` and `ws`. Installing them at the
+MagicMirror root (`~/MagicMirror`) works as well, in which case you can skip the `npm install`
+above.
 
 ## Update
 
